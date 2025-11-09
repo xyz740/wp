@@ -1,0 +1,97 @@
+4B 
+crud-app/  
+│  
+├── index.js           
+├── mongodb.js         
+├── package.json  
+└── node_modules/  
+npm init -y  
+npm install express mongodb 
+mongodb.js 
+const { MongoClient } = require('mongodb'); 
+const url = 'mongodb://localhost:27017';  
+const dbName = 'student';  
+const client = new MongoClient(url);  
+let profileCollection;  
+async function connectDB() {  
+try {  
+await client.connect();  
+console.log( "MongoDB connected");  
+const db = client.db(dbName);  
+profileCollection = db.collection('profile');  
+} catch (err) {  
+console.error("MongoDB connection failed:", err);   
+}  
+} 
+function getCollection() {  
+if (!profileCollection) {  
+throw new Error('Database not connected yet!');  
+}  
+return profileCollection;  
+}  
+module.exports = { connectDB, getCollection }; 
+index.js 
+const express = require('express');  
+const { connectDB, getCollection } = require('./mongodb');  
+const app = express();  
+app.use(express.json());  
+connectDB();  
+//  CREATE   
+app.post('/create', async (req, res) => {  
+try {  
+const collection = getCollection();  
+const result = await collection.insertOne(req.body);  
+res.send(result);  
+} catch (err) {  
+console.error(err);  
+res.status(500).send('Error creating document');  
+}  
+});  
+//  READ      
+app.get('/read', async (req, res) => {  
+try {  
+    const collection = getCollection();  
+    const result = await collection.find().toArray();  
+    res.send(result);  
+  } catch (err) {  
+    console.error(err);  
+    res.status(500).send('Error reading documents');  
+  }  
+});  
+  
+//  UPDATE   
+app.put('/update/:name', async (req, res) => {  
+  try {  
+    const collection = getCollection();  
+    const result = await collection.updateOne(  
+      { name: req.params.name },  
+      { $set: req.body }  
+    );  
+    res.send(result);  
+  } catch (err) {  
+    console.error(err);  
+    res.status(500).send('Error updating document');  
+  }  
+});  
+  
+//  DELETE  
+app.delete('/delete/:name', async (req, res) => {  
+  try {  
+    const collection = getCollection();  
+    const result = await collection.deleteOne({ name: req.params.name });  
+res.send(result);  
+} catch (err) {  
+console.error(err);  
+res.status(500).send('Error deleting document');  
+}  
+});  
+// START SERVER 
+app.listen(3000, () => {  
+console.log("Server running on http://localhost:3000");  
+}); 
+net start MongoDB  
+node index.js 
+Create POST http://localhost:3000/create Read All GET Read One GET 
+http://localhost:3000/read Example Body { "name": "Gauri", "age": 21, "city": "Pune" } — 
+http://localhost:3000/read/Gauri — Update PUT http://localhost:3000/update/Gauri { 
+"age": 22 } Delete Output DELETE http://localhost:3000/delete/Gauri — 

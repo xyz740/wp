@@ -1,0 +1,198 @@
+3c 
+npm install -g @angular/cli 
+ng new user-app --standalone 
+cd user-app 
+ng serve 
+ng generate component register --standalone 
+ng generate component login --standalone 
+ng generate component profile –standalone 
+src/ 
+├─ app/ 
+│   
+│   
+│   
+│   
+│  
+│   
+│  
+│  
+│       
+├─ app.component.ts 
+├─ app.routes.ts 
+├─ user.service.ts 
+├─ register/ 
+ │   └─ register.component.ts 
+├─ login/ 
+ │   └─ login.component.ts 
+ └─ profile/ 
+└─ profile.component.ts 
+├─ main.ts 
+src/main.ts 
+import { bootstrapApplication } from '@angular/platform-browser'; 
+import { AppComponent } from './app/app.component'; 
+import { provideRouter } from '@angular/router'; 
+import { routes } from './app/app.routes'; 
+import { importProvidersFrom } from '@angular/core'; 
+import { FormsModule } from '@angular/forms'; 
+import { CommonModule } from '@angular/common'; 
+bootstrapApplication(AppComponent, { 
+providers: [ 
+provideRouter(routes), 
+importProvidersFrom(FormsModule, CommonModule) 
+] 
+}).catch(err => console.error(err)); 
+src/app/app.component.ts 
+import { Component } from '@angular/core'; 
+import { RouterOutlet } from '@angular/router'; 
+@Component({ 
+selector: 'app-root', 
+standalone: true, 
+imports: [RouterOutlet], 
+template: ` 
+<div style="text-align:center; margin-top: 20px;"> 
+<h1> User Management System</h1> 
+<router-outlet></router-outlet> 
+</div> 
+` 
+}) 
+export class AppComponent {} 
+src/app/app.routes.ts 
+import { Routes } from '@angular/router'; 
+import { RegisterComponent } from './register/register.component'; 
+import { LoginComponent } from './login/login.component'; 
+import { ProfileComponent } from './profile/profile.component'; 
+export const routes: Routes = [ 
+{ path: '', redirectTo: 'register', pathMatch: 'full' }, 
+{ path: 'register', component: RegisterComponent }, 
+{ path: 'login', component: LoginComponent }, 
+{ path: 'profile', component: ProfileComponent } 
+]; 
+src/app/user.service.ts 
+import { Injectable } from '@angular/core'; 
+@Injectable({ providedIn: 'root' }) 
+export class UserService { 
+register(user: any) { 
+const all = JSON.parse(localStorage.getItem('users') || '[]'); 
+all.push(user); 
+localStorage.setItem('users', JSON.stringify(all)); 
+} 
+login(email: string, password: string) { 
+const all = JSON.parse(localStorage.getItem('users') || '[]'); 
+const found = all.find((u: any) => u.email === email && u.password === password); 
+if (found) { 
+localStorage.setItem('loggedUser', JSON.stringify(found)); 
+return true; 
+} 
+return false; 
+} 
+getLoggedUser() { 
+return JSON.parse(localStorage.getItem('loggedUser') || 'null'); 
+} 
+logout() { 
+localStorage.removeItem('loggedUser'); 
+} 
+} 
+src/app/register/register.component.ts 
+import { Component } from '@angular/core'; 
+import { FormsModule } from '@angular/forms'; 
+import { Router, RouterLink } from '@angular/router'; 
+import { UserService } from '../user.service'; 
+@Component({ 
+selector: 'app-register', 
+standalone: true, 
+imports: [FormsModule, RouterLink], 
+template: ` 
+<h2>Register</h2> 
+<form (ngSubmit)="register()"> 
+<input type="text" [(ngModel)]="user.name" name="name" placeholder="Name" required><br> 
+<input type="email" [(ngModel)]="user.email" name="email" placeholder="Email" required><br> 
+<input type="password" [(ngModel)]="user.password" name="password" 
+placeholder="Password" required><br> 
+<button type="submit">Register</button> 
+</form> 
+<p>{{ message }}</p> 
+<a routerLink="/login">Already have an account? Login</a> 
+` 
+}) 
+export class RegisterComponent { 
+user = { name: '', email: '', password: '' }; 
+message = ''; 
+constructor(private userService: UserService, private router: Router) {} 
+register() { 
+this.userService.register(this.user); 
+this.message = ' Registered Successfully!'; 
+setTimeout(() => this.router.navigate(['/login']), 1000); 
+} 
+} 
+src/app/login/login.component.ts 
+import { Component } from '@angular/core'; 
+import { FormsModule } from '@angular/forms'; 
+import { Router, RouterLink } from '@angular/router'; 
+import { UserService } from '../user.service'; 
+@Component({ 
+selector: 'app-login', 
+standalone: true, 
+imports: [FormsModule, RouterLink], 
+template: ` 
+<h2>Login</h2> 
+<form (ngSubmit)="login()"> 
+<input type="email" [(ngModel)]="email" name="email" placeholder="Email" required><br> 
+<input type="password" [(ngModel)]="password" name="password" placeholder="Password" 
+required><br> 
+<button type="submit">Login</button> 
+</form> 
+<p>{{ message }}</p> 
+<a routerLink="/register">New User? Register here</a> 
+` 
+}) 
+export class LoginComponent { 
+email = ''; 
+password = ''; 
+message = ''; 
+constructor(private userService: UserService, private router: Router) {} 
+login() { 
+const success = this.userService.login(this.email, this.password); 
+if (success) { 
+this.router.navigate(['/profile']); 
+} else { 
+this.message = ' Invalid credentials!'; 
+} 
+} 
+} 
+src/app/profile/profile.component.ts 
+import { Component, OnInit } from '@angular/core'; 
+import { CommonModule } from '@angular/common'; 
+import { Router } from '@angular/router'; 
+import { UserService } from '../user.service'; 
+@Component({ 
+selector: 'app-profile', 
+  standalone: true, 
+  imports: [CommonModule], 
+  template: ` 
+    <h2>User Profile</h2> 
+    <div *ngIf="user; else noUser"> 
+      <p><b>Name:</b> {{ user.name }}</p> 
+      <p><b>Email:</b> {{ user.email }}</p> 
+      <button (click)="logout()">Logout</button> 
+    </div> 
+    <ng-template #noUser> 
+      <p>No user logged in!</p> 
+    </ng-template> 
+  ` 
+}) 
+export class ProfileComponent implements OnInit { 
+  user: any; 
+ 
+  constructor(private userService: UserService, private router: Router) {} 
+ 
+  ngOnInit() { 
+    this.user = this.userService.getLoggedUser(); 
+  } 
+ 
+  logout() { 
+    this.userService.logout(); 
+    this.router.navigate(['/login']); 
+  } 
+} 
+ 
+ng serve 

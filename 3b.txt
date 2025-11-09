@@ -1,0 +1,18 @@
+3b 
+app.js 
+console.log("Hello Docker"); 
+Dockerfile 
+FROM node:alpine 
+COPY . /app 
+WORKDIR /app 
+CMD ["node", "app.js"] 
+cd path/to/your/project 
+docker build -t myproject . 
+docker images 
+docker run --name mycontainer myproject / docker run myproject 
+docker ps -a 
+docker logs mycontainer 
+docker stop mycontainer 
+docker rm mycontainer 
+FROM node:18-alpine 
+docker pull node:18-alpine 

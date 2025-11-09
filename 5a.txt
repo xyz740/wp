@@ -1,0 +1,97 @@
+5a 
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Responsive Mobile Website</title> 
+ 
+  <!-- jQuery Mobile CSS --> 
+  <link rel="stylesheet" 
+        href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"> 
+ 
+  <!-- jQuery Library --> 
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script> 
+ 
+  <!-- jQuery Mobile JS --> 
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script> 
+ 
+  <style> 
+    body { 
+      font-family: 'Segoe UI', Arial, sans-serif; 
+    } 
+ 
+    .ui-content { 
+      text-align: center; 
+      padding: 20px; 
+    } 
+ 
+    h1, h2 { 
+      color: #007aff; 
+    } 
+ 
+    .card { 
+      background: white; 
+      border-radius: 12px; 
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+      padding: 20px; 
+      margin: 20px auto; 
+      max-width: 400px; 
+    } 
+ 
+    .btn-group a { 
+      margin: 8px 0; 
+      display: block; 
+    } 
+ 
+    @media (max-width: 600px) { 
+      h1, h2 { font-size: 1.4rem; } 
+      .card { width: 90%; } 
+    } 
+  </style> 
+</head> 
+<body> 
+ 
+  <!--  HOME PAGE --> 
+  <div data-role="page" id="home"> 
+    <div data-role="header" data-theme="b"> 
+      <h1>My Mobile Site</h1> 
+    </div> 
+ 
+    <div role="main" class="ui-content"> 
+      <div class="card"> 
+        <h2>Welcome!</h2> 
+        <p>This is a responsive website built with jQuery Mobile.</p> 
+ 
+        <div class="btn-group"> 
+          <a href="#about" data-role="button" data-theme="b">About Us</a> 
+        </div> 
+      </div> 
+    </div> 
+ 
+    <div data-role="footer" data-theme="b"> 
+      <h4> My Mobile Site</h4> 
+    </div> 
+  </div> 
+ 
+  <!--  ABOUT PAGE --> 
+  <div data-role="page" id="about"> 
+    <div data-role="header" data-theme="b"> 
+      <a href="#home" data-role="button" data-icon="home" data-iconpos="notext"></a> 
+      <h1>About Us</h1> 
+    </div> 
+ 
+    <div role="main" class="ui-content"> 
+      <div class="card"> 
+        <p><strong>We create modern, mobile-friendly websites</strong> using jQuery Mobile.</p> 
+        <p>Our goal is to make simple, clean, and responsive web apps that work beautifully on all 
+devices.</p> 
+      </div> 
+    </div> 
+ 
+    <div data-role="footer" data-theme="b"> 
+      <h4> 2025 My Mobile Site</h4> 
+</div> 
+</div> 
+</body> 
+</html> 

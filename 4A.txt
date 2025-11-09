@@ -1,0 +1,67 @@
+4A 
+Static-website/ 
+│ 
+├── public/ 
+│   
+│   
+│  
+│ 
+├── index.html 
+├── style.css 
+ └── script.js 
+
+└── server.js 
+mkdir  static-website 
+cd  static-website 
+npm init -y 
+npm install express 
+Index.html  
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<title>My Static Website</title>  
+<link rel="stylesheet" href="style.css">  
+</head>  
+<body>  
+<h1>Welcome to My Static Website</h1>  
+<p>This page is served by a Node.js server using Express.</p>  
+<button onclick="showMessage()">Click Me</button>  
+<script src="script.js"></script>  
+</body>  
+</html>  
+style.css  
+body {  
+font-family: Arial, sans-serif;  
+background: linear-gradient(135deg, #81ecec, #74b9ff);  
+color: #2d3436;  
+text-align: center;  
+margin-top: 100px;  
+}      
+button {  
+background-color: #0984e3;  
+color: white;  
+border: none;  
+padding: 10px 20px;  
+border-radius: 8px;  
+cursor: pointer;  
+}  
+button:hover {  
+background-color: #74b9ff;  
+}  
+Script.js  
+function showMessage() {  
+alert("Hello! This website is served from a Node.js Express server!");  
+}  
+Server.js  
+const express = require('express');  
+const path = require('path');  
+const app = express();  
+app.use(express.static(path.join(__dirname, 'public')));  
+app.get('/', (req, res) => {  
+res.sendFile(path.join(__dirname, 'public', 'index.html'));  
+});  
+const PORT = 3000;  
+app.listen(PORT, () => {  
+console.log(`Server running on http://localhost:${PORT}`);  }); 
+node server.js  

@@ -1,0 +1,177 @@
+2 
+Register.html 
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <title>User Registration</title>  
+  <style>  
+    body {  
+      font-family: 'Segoe UI', Arial, sans-serif;  
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);  
+      display: flex;  
+      justify-content: center;  
+      align-items: center;  
+      height: 100vh;  
+      margin: 0;  
+    }  
+ 
+    .container {  
+      background: #fff;  
+      padding: 30px 40px;  
+      border-radius: 15px;  
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);  
+      width: 350px;  
+      text-align: center;  
+    }  
+ 
+    h2 {  
+      margin-bottom: 20px;  
+      color: #2d3436;  
+    }  
+ 
+    form {  
+      display: flex;  
+      flex-direction: column;  
+      gap: 15px;  
+    }  
+ 
+    input {  
+      padding: 10px;  
+      border: 1px solid #dfe6e9;  
+      border-radius: 8px;  
+      outline: none;  
+      font-size: 14px;  
+      transition: 0.2s;  
+    }  
+ 
+    input:focus {  
+      border-color: #0984e3;  
+      box-shadow: 0 0 5px rgba(9, 132, 227, 0.3);  
+    }  
+ 
+    button {  
+      padding: 10px;  
+      background-color: #0984e3;  
+      color: white;  
+      border: none;  
+      border-radius: 8px;  
+      cursor: pointer;  
+      transition: 0.3s;  
+      font-weight: bold;  
+    }  
+ 
+    button:hover {  
+      background-color: #74b9ff;  
+    }  
+ 
+    .view-btn {  
+      margin-top: 10px;  
+      background-color: #00b894;  
+    }  
+ 
+    .view-btn:hover {  
+      background-color: #55efc4;  
+    }  
+  </style>  
+</head>  
+<body>  
+ 
+  <div class="container">  
+    <h2>User Registration</h2>  
+    <form id="registrationForm">  
+      <input type="text" id="name" placeholder="Enter Name" required>  
+      <input type="email" id="email" placeholder="Enter Email" required>  
+      <input type="password" id="password" placeholder="Enter Password" required>  
+      <button type="submit">Register</button>  
+    </form>  
+    <button class="view-btn" onclick="window.location.href='userlist.html'"> 
+      View User List 
+    </button>  
+  </div>  
+ 
+  <script>  
+    // Handle form submission  
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {  
+      e.preventDefault();  
+ 
+      const name = document.getElementById("name").value;  
+      const email = document.getElementById("email").value;  
+      const password = document.getElementById("password").value;  
+ 
+      const userData = { name, email, password };  
+ 
+      // Store in local storage  
+      let users = JSON.parse(localStorage.getItem("users")) || [];  
+      users.push(userData);  
+      localStorage.setItem("users", JSON.stringify(users));  
+      alert("User registered successfully!"); 
+document.getElementById("registrationForm").reset(); 
+ 
+    //   // AJAX POST request (simulated)  
+    //   const xhr = new XMLHttpRequest();  
+    //   xhr.open("POST", "https://jsonplaceholder.typicode.com/posts", true);  
+    //   xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");  
+ 
+    //   xhr.onreadystatechange = function () {  
+    //     if (xhr.readyState === 4 && xhr.status === 201) {  
+    //       alert("User registered successfully!");  
+    //       document.getElementById("registrationForm").reset();  
+    //     }  
+    //   };  
+ 
+    //   xhr.send(JSON.stringify(userData));  
+    });  
+  </script>  
+ 
+</body>  
+</html> 
+ 
+Userlist.html 
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <title>Registered Users</title>  
+  <style>  
+    body { font-family: Arial; margin: 40px; }  
+    table { border-collapse: collapse; width: 80%; }  
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }  
+    th { background-color: #f4f4f4; }  
+  </style>  
+</head>  
+<body>  
+ 
+  <h2>Registered User List</h2>  
+  <table id="userTable">  
+    <thead>  
+      <tr>  
+        <th>Name</th>  
+        <th>Email</th>  
+      </tr>  
+    </thead>  
+    <tbody></tbody>  
+  </table>  
+ 
+  <button onclick="window.location.href='register.html'">Go Back</button>  
+ 
+  <script>  
+    // Fetch users from local storage  
+    const users = JSON.parse(localStorage.getItem("users")) || [];  
+ 
+    const tableBody = document.querySelector("#userTable tbody");  
+ 
+    users.forEach(user => {  
+      const row = document.createElement("tr");  
+      row.innerHTML = `  
+        <td>${user.name}</td>  
+        <td>${user.email}</td>  
+      `;  
+      tableBody.appendChild(row);  
+    });  
+  </script>  
+ 
+</body>  
+</html> 
+ 
+ 
